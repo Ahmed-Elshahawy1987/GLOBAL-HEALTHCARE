@@ -1,0 +1,439 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Healthcare | السياحة العلاجية في مصر</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons & CSS Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        medicalRed: '#C8102E',
+                        medicalGold: '#D4AF37',
+                        medicalGray: '#475569',
+                        medicalBlack: '#0a0a0a',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: #D4AF37;
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #D4AF37;
+            transition: width .3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-medicalBlack overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-medicalRed rounded-lg flex items-center justify-center text-white font-black text-xl italic shadow-lg">G</div>
+                <div class="flex flex-col">
+                    <span class="font-black text-xl tracking-tighter leading-none">GLOBAL <span class="text-medicalRed">HEALTHCARE</span></span>
+                    <span class="text-[8px] font-bold text-medicalGray tracking-widest uppercase">VIP Medical Services</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex gap-8 font-bold text-sm">
+                <a href="#home" class="nav-link text-medicalBlack hover:text-medicalRed transition-colors">الرئيسية</a>
+                <a href="#services" class="nav-link text-medicalBlack hover:text-medicalRed transition-colors">خدماتنا</a>
+                <a href="#vip" class="nav-link text-medicalBlack hover:text-medicalRed transition-colors">باقة الـ VIP</a>
+                <a href="#stories" class="nav-link text-medicalBlack hover:text-medicalRed transition-colors">قصص النجاح</a>
+                <a href="#contact" class="nav-link text-medicalBlack hover:text-medicalRed transition-colors">اتصل بنا</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/201505094904" target="_blank" class="hidden sm:flex bg-medicalRed text-white px-5 py-2.5 rounded-full font-bold text-sm items-center gap-2 hover:bg-medicalBlack transition-all shadow-md">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    تواصل الآن
+                </a>
+                <button class="md:hidden text-2xl"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl text-white">
+                <div class="inline-flex items-center gap-2 bg-medicalRed/20 backdrop-blur-md border border-medicalRed/30 px-4 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 bg-medicalGold rounded-full animate-pulse"></span>
+                    <span class="text-xs font-black uppercase tracking-widest text-medicalGold">نخبة السياحة العلاجية في مصر</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">صحتكم أمانة.. <br><span class="text-medicalGold">ورعايتكم مسؤوليتنا</span></h1>
+                <p class="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed font-light">نجمع بين خبرة كبار البروفيسورات في مصر وبين الرفاهية الملكية التي تليق بأشقائنا في الخليج. رحلة استشفاء متكاملة تبدأ من المطار وتستمر حتى تمام الشفاء.</p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-medicalRed hover:bg-white hover:text-medicalRed text-white px-8 py-4 rounded-full font-black transition-all shadow-2xl flex items-center gap-3">
+                        احصل على عرض سعر
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <button class="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white px-8 py-4 rounded-full font-black transition-all">
+                        خدماتنا التخصصية
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 mt-16 border-r-2 border-medicalGold/30 pr-8">
+                    <div>
+                        <div class="text-3xl font-black text-medicalGold">15K+</div>
+                        <div class="text-xs text-slate-400 font-bold uppercase tracking-widest">عميل سعيد</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black text-medicalGold">50+</div>
+                        <div class="text-xs text-slate-400 font-bold uppercase tracking-widest">بروفيسور متخصص</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black text-medicalGold">24/7</div>
+                        <div class="text-xs text-slate-400 font-bold uppercase tracking-widest">متابعة طبية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-black text-medicalRed uppercase tracking-[0.3em] mb-3">تخصصاتنا الطبية</h2>
+                <h3 class="text-4xl font-black text-medicalBlack">رعاية تخصصية بأحدث التقنيات</h3>
+                <div class="w-20 h-1.5 bg-medicalGold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card group bg-slate-50 p-8 rounded-[2rem] border border-slate-100 hover:shadow-2xl hover:shadow-medicalRed/5 transition-all cursor-pointer">
+                    <div class="service-icon w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-medicalRed mb-6 shadow-sm transition-all">
+                        <i data-lucide="smile" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-3 group-hover:text-medicalRed transition-colors">تجميل الأسنان (VIP)</h4>
+                    <p class="text-medicalGray text-sm leading-relaxed mb-6">ابتسامة هوليود الرقمية، فينير ولومينير E-Max الأصلي، وزراعة الأسنان في زيارة واحدة.</p>
+                    <a href="#" class="text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-[-10px] transition-all">
+                        المزيد عن الباقة <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card group bg-slate-50 p-8 rounded-[2rem] border border-slate-100 hover:shadow-2xl hover:shadow-medicalRed/5 transition-all cursor-pointer">
+                    <div class="service-icon w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-medicalRed mb-6 shadow-sm transition-all">
+                        <i data-lucide="activity" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-3 group-hover:text-medicalRed transition-colors">جراحات السمنة</h4>
+                    <p class="text-medicalGray text-sm leading-relaxed mb-6">تكميم المعدة المطور، تحويل المسار، ونحت القوام بالفيزر تحت إشراف كبار الجراحين.</p>
+                    <a href="#" class="text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-[-10px] transition-all">
+                        المزيد عن الباقة <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card group bg-slate-50 p-8 rounded-[2rem] border border-slate-100 hover:shadow-2xl hover:shadow-medicalRed/5 transition-all cursor-pointer">
+                    <div class="service-icon w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-medicalRed mb-6 shadow-sm transition-all">
+                        <i data-lucide="eye" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-3 group-hover:text-medicalRed transition-colors">تصحيح النظر</h4>
+                    <p class="text-medicalGray text-sm leading-relaxed mb-6">عمليات الفيمتو ليزك والفيمتو سمايل لاستعادة الرؤية الواضحة في رحلة استشفاء سريعة.</p>
+                    <a href="#" class="text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-[-10px] transition-all">
+                        المزيد عن الباقة <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card group bg-slate-50 p-8 rounded-[2rem] border border-slate-100 hover:shadow-2xl hover:shadow-medicalRed/5 transition-all cursor-pointer">
+                    <div class="service-icon w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-medicalRed mb-6 shadow-sm transition-all">
+                        <i data-lucide="baby" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-3 group-hover:text-medicalRed transition-colors">تأخر الإنجاب (IVF)</h4>
+                    <p class="text-medicalGray text-sm leading-relaxed mb-6">برامج الحقن المجهري والخصوبة بنسب نجاح عالمية وبسرية تامة وخصوصية مطلقة.</p>
+                    <a href="#" class="text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-[-10px] transition-all">
+                        المزيد عن الباقة <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card group bg-slate-50 p-8 rounded-[2rem] border border-slate-100 hover:shadow-2xl hover:shadow-medicalRed/5 transition-all cursor-pointer">
+                    <div class="service-icon w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-medicalRed mb-6 shadow-sm transition-all">
+                        <i data-lucide="scissors" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-3 group-hover:text-medicalRed transition-colors">زراعة الشعر</h4>
+                    <p class="text-medicalGray text-sm leading-relaxed mb-6">تقنيات DHI و FUE لنتائج طبيعية مذهلة وكثافة عالية مع باقة نقاهة سياحية.</p>
+                    <a href="#" class="text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-[-10px] transition-all">
+                        المزيد عن الباقة <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card group bg-slate-50 p-8 rounded-[2rem] border border-slate-100 hover:shadow-2xl hover:shadow-medicalRed/5 transition-all cursor-pointer">
+                    <div class="service-icon w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-medicalRed mb-6 shadow-sm transition-all">
+                        <i data-lucide="bone" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-3 group-hover:text-medicalRed transition-colors">جراحة العظام</h4>
+                    <p class="text-medicalGray text-sm leading-relaxed mb-6">تغيير المفاصل، جراحات العمود الفقري، والطب الرياضي بأحدث الوسائل التكنولوجية.</p>
+                    <a href="#" class="text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-[-10px] transition-all">
+                        المزيد عن الباقة <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Section -->
+    <section id="vip" class="py-24 bg-medicalBlack text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-medicalRed/10 blur-[150px] rounded-full"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-medicalGold/10 blur-[150px] rounded-full"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-medicalGold font-black uppercase tracking-widest mb-4">باقة الرفاهية الملكية</h2>
+                    <h3 class="text-5xl font-black mb-8 leading-tight">علاجك رحلة رفاهية <br>وليس مجرد إجراء طبي</h3>
+                    <p class="text-slate-400 text-lg mb-10 font-light">نحن ندرك أن الراحة النفسية والرفاهية هي نصف الطريق نحو الشفاء. لذلك صممنا لك باقة لوجستية تضمن لك ولعائلتك أقصى درجات الفخامة.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 bg-medicalRed/20 border border-medicalRed/30 rounded-xl flex items-center justify-center shrink-0">
+                                <i data-lucide="car" class="text-medicalRed"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold mb-1">أسطول ليموزين VIP</h5>
+                                <p class="text-slate-500 text-sm">سيارات مرسيدس S-Class مع سائق خاص يرافقكم في جميع تنقلاتكم.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 bg-medicalGold/20 border border-medicalGold/30 rounded-xl flex items-center justify-center shrink-0">
+                                <i data-lucide="hotel" class="text-medicalGold"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold mb-1">إقامة فندقية 5 نجوم</h5>
+                                <p class="text-slate-500 text-sm">أجنحة فاخرة مطلة على النيل في أرقى فنادق القاهرة لضمان استرخاء تام.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 bg-white/10 border border-white/20 rounded-xl flex items-center justify-center shrink-0">
+                                <i data-lucide="user-check" class="text-white"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold mb-1">منسق طبي خاص</h5>
+                                <p class="text-slate-500 text-sm">مرافق طبي متخصص يتولى كافة التفاصيل الإدارية والطبية لحظة بلحظة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square bg-gradient-to-br from-medicalRed/20 to-medicalGold/20 rounded-[3rem] p-1 shadow-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563911302283-d2bc129e7570?q=80&w=800" class="w-full h-full object-cover rounded-[2.8rem]" alt="Luxury VIP Services">
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-10 -right-10 bg-white p-6 rounded-3xl shadow-2xl floating hidden md:block">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <div class="text-medicalBlack">
+                                <div class="font-black text-sm">أعلى معايير الأمان</div>
+                                <div class="text-[10px] font-bold text-slate-400">معتمد دولياً</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Stories -->
+    <section id="stories" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-black text-medicalRed uppercase tracking-[0.3em] mb-3">آراء عملائنا</h2>
+                <h3 class="text-4xl font-black text-medicalBlack">قصص نجاح نعتز بها</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Story Card -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200 border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-medicalGold mb-4">
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                        </div>
+                        <p class="text-medicalGray italic leading-relaxed mb-6">"كنت قلقاً جداً من ترك والدتي وحدها في مصر، لكن فريق جلوبال أثبتوا أنهم عائلة ثانية. بيض الله وجوهكم على الاهتمام والرعاية الفائقة."</p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t pt-6">
+                        <div class="w-12 h-12 bg-slate-200 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200" alt="Client">
+                        </div>
+                        <div>
+                            <div class="font-black text-sm text-medicalBlack">أبو راشد</div>
+                            <div class="text-[10px] font-bold text-medicalGray">المملكة العربية السعودية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Card -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200 border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-medicalGold mb-4">
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                        </div>
+                        <p class="text-medicalGray italic leading-relaxed mb-6">"إنجاز تجميل الأسنان في 10 أيام فقط كان تحدياً، لكن النتيجة أبهرتني. شكراً للأطباء المبدعين وللخدمة الراقية في القاهرة."</p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t pt-6">
+                        <div class="w-12 h-12 bg-slate-200 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200" alt="Client">
+                        </div>
+                        <div>
+                            <div class="font-black text-sm text-medicalBlack">ليلى م.</div>
+                            <div class="text-[10px] font-bold text-medicalGray">دولة الكويت</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Card -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200 border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-medicalGold mb-4">
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                            <i data-lucide="star" class="fill-current w-4"></i>
+                        </div>
+                        <p class="text-medicalGray italic leading-relaxed mb-6">"استعدت بصري في دقائق بفضل الفيمتو ليزك. التنسيق كان مثالياً والليموزين كانت دائماً في الموعد. تجربة VIP حقيقية."</p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t pt-6">
+                        <div class="w-12 h-12 bg-slate-200 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200" alt="Client">
+                        </div>
+                        <div>
+                            <div class="font-black text-sm text-medicalBlack">خالد ع.</div>
+                            <div class="text-[10px] font-bold text-medicalGray">دولة قطر</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white border-t border-slate-100 pt-20 pb-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                <!-- Column 1 -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-medicalRed rounded-lg flex items-center justify-center text-white font-black text-lg italic shadow-md">G</div>
+                        <span class="font-black text-lg tracking-tighter">GLOBAL <span class="text-medicalRed">HEALTHCARE</span></span>
+                    </div>
+                    <p class="text-medicalGray text-sm leading-relaxed mb-6">وجهتكم الموثوقة للسياحة العلاجية والخدمات الطبية الفاخرة في قلب القاهرة، مصر. نحن هنا لنرسم لكم طريق الشفاء بكل رفاهية.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-medicalBlack hover:bg-medicalRed hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-medicalBlack hover:bg-medicalRed hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-medicalBlack hover:bg-medicalRed hover:text-white transition-all"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div>
+                    <h5 class="font-black text-sm uppercase tracking-widest mb-6 border-r-4 border-medicalGold pr-4">روابط سريعة</h5>
+                    <ul class="space-y-4 text-sm font-bold text-medicalGray">
+                        <li><a href="#services" class="hover:text-medicalRed transition-all">تخصصاتنا الطبية</a></li>
+                        <li><a href="#vip" class="hover:text-medicalRed transition-all">خدمات الـ VIP</a></li>
+                        <li><a href="#" class="hover:text-medicalRed transition-all">المدونة الطبية</a></li>
+                        <li><a href="#" class="hover:text-medicalRed transition-all">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div>
+                    <h5 class="font-black text-sm uppercase tracking-widest mb-6 border-r-4 border-medicalGold pr-4">تواصل معنا</h5>
+                    <ul class="space-y-4 text-sm font-bold text-medicalGray">
+                        <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-medicalRed"></i> القاهرة، مصر</li>
+                        <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-medicalRed"></i> 01505094904</li>
+                        <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-medicalRed"></i> 01505094905</li>
+                        <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-medicalRed"></i> info@globalhc-eg.com</li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div>
+                    <h5 class="font-black text-sm uppercase tracking-widest mb-6 border-r-4 border-medicalGold pr-4">النشرة البريدية</h5>
+                    <p class="text-xs text-medicalGray mb-4">اشترك لتصلك أحدث العروض والخدمات الطبية.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="w-full bg-slate-100 border-none rounded-xl px-4 py-3 text-xs focus:ring-2 focus:ring-medicalRed outline-none transition-all">
+                        <button class="absolute left-2 top-2 bg-medicalRed text-white p-1.5 rounded-lg hover:bg-medicalBlack transition-all">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <p>© 2024 Global Healthcare - جميع الحقوق محفوظة</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-medicalRed">سياسة الخصوصية</a>
+                    <a href="#" class="hover:text-medicalRed">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Nav Toggle Logic -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
